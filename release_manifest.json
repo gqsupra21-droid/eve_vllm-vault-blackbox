@@ -1,0 +1,77 @@
+{
+  "artifacts": {
+    ".gitignore": {
+      "sha256": "d0e88d8c7de1df4684acf34ab0b8bcc81b3e84c5fa26ee4919bf2afc893f5c13",
+      "sha512": "2248b192fbae2d2eed4a7fba2a8c2fb8e31cfa888d17e378594d17877a31f3faee51574a27c04d515081e500c21908b328e738881fca5877b512030ab917d3a0"
+    },
+    "Cargo.toml": {
+      "sha256": "130adb71722f7eaa21e4b49a06d03631f1bcadbe323d938353b82fd1d17fc58b",
+      "sha512": "ee848fb31ed633891858e7b152edee8df36cf6c51188fe65c5237595d2e18c32386bbb03d77230f1244e11faa41b5573bf0763cccdf5bfcb29b1364b1bec4529"
+    },
+    "DEFENSE_BASELINE_SPEC.md": {
+      "sha256": "c47cb2cd6d8b9d2a9e5d69eb1201bd4df07e709b1447868361c4367ae1f3b3c0",
+      "sha512": "06b3c1e8638495ee216742612b4f8c95b12c38e96cc964211b7b6a68754ceac89b4acc0aad36c9653ab3a764f0afe9713b7414fd758cee50fc919e697cfb8454"
+    },
+    "Dockerfile": {
+      "sha256": "e02862f57e7f146e51a8e86a785fe564dbfd0dac85e1165865deef3ec2529e4b",
+      "sha512": "41c3c1bc9f3847f7480c3dd3ac7913072db6dd5c472847bf8fb13f7391af88798fa0176722da8a27e3233ea68fe0368e4a063f934f903d267ea2ae6a1fae9977"
+    },
+    "Makefile": {
+      "sha256": "07e09ef7116f4d2e9e635905592604eea1961a5aa9f7c2d4660a5e39bf59fd3d",
+      "sha512": "266614b666d91f5aef642b9018c682efd434664a4f892bd092524cd70545682a5c10d83b8fe5d53f6e508c053f4ef911c13b4975671188090223478168d45cd6"
+    },
+    "SECURITY.md": {
+      "sha256": "703cad8180e4bb18eab89b1828348bc912b48538f8aa005ef2c74e688b84a916",
+      "sha512": "30a0a12113980b0bc7a59cc6528b3da464d91c90a4a67053ed6165734a82f60f4d55d654caa6788184dfa09c905251f3903b1fc99580e5ba8009e84c6a1ee5b6"
+    },
+    "ci.yml": {
+      "sha256": "c69f0c328b56bba1eaaa4c5f185ca563a00f44b61a8899f01517e98b450aba21",
+      "sha512": "e5a815c5228bc9f088096373594270c7b4b0e6324b2f38f4c081138e813720e7992f04ac7346f1ff69b974def31ac2e5075bfe2d519aab4a4899d7d267dfc93a"
+    },
+    "hardened_validator.rs": {
+      "sha256": "e34a41e2688e4b4de3b01bd2b9fae07bd216ee6b1354f185f96a33ad5af6e946",
+      "sha512": "fc45f34e32f7c4e64c9551c176d53d308defa6268e47d2f72a70c8f4ecbd4aa64eec3cbf741becfbe893821192aa37e15cddea17d3bfc8ef233c8a26c86fa0fa"
+    },
+    "libguardian.so": {
+      "sha256": "6e81d378442d9874dbeabef0a6a932146bc143db4e607868a311fd81b261e267",
+      "sha512": "b0c78422463da2dcccc0dfc258ecaebe31eab57d66c8015e611cc961c297bcec76e854d21c493a9f3e8933a717ecbcd85cc1b8f59afe32fe03d3e1105c95c3c8"
+    },
+    "libvalidator.so": {
+      "sha256": "fe3d348a4344efe7b7b27ed12425d98ba36644b1eef866065f8fba0958baca06",
+      "sha512": "ada1ff3853c653043c8b71cc4ee95f8f44e30d7615f75a2bcd2c491af86b05fe23dfd210b1aec0b5c379e28a256b0531248e014cbd582729cf6f64c7bff24b4b"
+    },
+    "llvm_multi_module_bridge.h": {
+      "sha256": "ddf23bcdcd5f9dbd9809b398de3d73e51a8a8af49ab2c8d8391d6bdbb8384279",
+      "sha512": "afba56e33628bce1c7df5e341441302c16a87aac0cea0492cdb901ae67b0f02a4affea71bda388bcc5be5bacb01cf0fa2f108b42e5a8994c16d0f7335b041cd8"
+    },
+    "swarm_gossip.py": {
+      "sha256": "0aad0f70563c25d7a2324885926e66766f57d3e02adcf04f7f4ea6f2f04b4f44",
+      "sha512": "f4b2c2fbac09938202707c6dc188356dc561674199f9974fb5f47294e3f89421e31fd5e5141aaad45eec0054a85e42d813c2937b1696389c0dd6607b8bc9133c"
+    },
+    "tandem_config.json": {
+      "sha256": "4acb2c6701d517cda72f32fcd55318768d67c1f62cb3106aa7c568a431d9f20a",
+      "sha512": "ae5faa8d26f5c989df92ad16c8a6ff93f9f6f622cfce62082dcd9ae17812c0ff22a7b33792c1a25e65e521e9bd0dd0e5013ccc7eee65ce33443bdffa80fcedf2"
+    },
+    "tandem_orchestrator.py": {
+      "sha256": "046726d7689c2616bb5dce2156b3cba4a560aefbfb19dd0f11ece5f03dc1dfed",
+      "sha512": "dd94d07b65635124543ccc6958ac3bf021de0d766411468d8aa194d45511731b2e961ae3a059b9726b3ab08024e5c8f9746b27e6d2eb623365b790526ad7c447"
+    },
+    "vault_gatekeeper.py": {
+      "sha256": "b93522e1028574ba7591abd2e6c1143631e30f17ac6538a75520b4ca72617c7e",
+      "sha512": "c7cd28dd016ba176a0f18f1663cfe6c2c69bbc4dd362c128e1668f11ce281f5a58ca7504f2f11bb6dc4c80e68bf1cde30d4473914796f9fefd3c842e575359a0"
+    },
+    "vault_guardian.cpp": {
+      "sha256": "dbdf457e9d2c71b644f514f78ae22fbf2aef0627bbeff0dd594235e05b5e5277",
+      "sha512": "25bdac4d392782ebf075dbad15bcc5d419a5263aba739c37a7205454d381f589f7f9885511c1f62bf07f0f1609f16bbb3c456cb3de5e14c135482b1996d66158"
+    }
+  },
+  "built_at": "2026-12-09T06:10:04Z",
+  "native_build": {
+    "cpp_compiled": true,
+    "rust_compiled": true
+  },
+  "platform": "Linux-6.12.105+-x86_64-with-glibc2.36",
+  "python_version": "3.11.2",
+  "sbom_sha256": "3077bd880037a4378fd9792a12de2eae3f1409d07a536884c40c2024ca905234",
+  "schema_version": "1.0.0"
+}

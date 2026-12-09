@@ -1,0 +1,31 @@
+UNAME_S := $(shell uname -s)
+ifeq ($(UNAME_S),Darwin)
+	LIB_EXT := .dylib
+	CXX := clang++
+else
+	LIB_EXT := .so
+	CXX := g++
+endif
+
+ATTEST_SCRIPT := $(or $(wildcard Build_And_Attest.py),build_and_attest.py)
+GATEKEEPER_SCRIPT := $(or $(wildcard Vault_Gatekeeper.py),vault_gatekeeper.py)
+
+.PHONY: all build test verify clean
+
+all: build verify
+
+build:
+	python3 $(ATTEST_SCRIPT) --root . --compile-native
+
+test:
+	python3 -m py_compile $(GATEKEEPER_SCRIPT) tandem_orchestrator.py $(ATTEST_SCRIPT)
+	python3 -m json.tool tandem_config.json > /dev/null
+	python3 $(GATEKEEPER_SCRIPT) --verify-only
+
+verify:
+	python3 $(ATTEST_SCRIPT) --root . --verify
+
+clean:
+	rm -f libguardian.so libguardian.dylib libvalidator.so libvalidator.dylib
+	rm -f release_manifest.json sbom.cdx.json
+	rm -rf target/ __pycache__/

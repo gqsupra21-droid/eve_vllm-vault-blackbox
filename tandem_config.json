@@ -1,0 +1,80 @@
+{
+  "schema_version": "1.0.0",
+  "loopback_only": true,
+  "host": "127.0.0.1",
+  "shutdown_timeout_seconds": 5.0,
+  "startup_timeout_seconds": 60.0,
+  "poll_interval_seconds": 0.5,
+  "services": [
+    {
+      "name": "inference_engine",
+      "description": "Isolated local OpenAI-compatible LLM backend (llama_cpp.server / vLLM)",
+      "command": [
+        "python3",
+        "-m",
+        "llama_cpp.server",
+        "--host",
+        "127.0.0.1",
+        "--port",
+        "8080",
+        "--n_gpu_layers",
+        "-1"
+      ],
+      "host": "127.0.0.1",
+      "port": 8080,
+      "health_url": "http://127.0.0.1:8080/v1/models",
+      "required_ports": [8080],
+      "env": {}
+    },
+    {
+      "name": "vault_gatekeeper",
+      "description": "Hardened Vault Gatekeeper with HMAC auth, keyring, replay/rate guard, and witness anchoring",
+      "command": [
+        "python3",
+        "vault_gatekeeper.py",
+        "--host",
+        "127.0.0.1",
+        "--port",
+        "8090",
+        "--upstream",
+        "http://127.0.0.1:8080"
+      ],
+      "host": "127.0.0.1",
+      "port": 8090,
+      "health_url": "http://127.0.0.1:8090/health",
+      "required_ports": [8090],
+      "env": {}
+    },
+    {
+      "name": "web_console",
+      "description": "Local LLM Console & JSON proxy (app.py)",
+      "command": [
+        "python3",
+        "app.py",
+        "--host",
+        "127.0.0.1",
+        "--port",
+        "5050",
+        "--backend",
+        "http://127.0.0.1:8090"
+      ],
+      "host": "127.0.0.1",
+      "port": 5050,
+      "health_url": "http://127.0.0.1:5050/",
+      "required_ports": [5050],
+      "env": {}
+    }
+  ],
+  "c_llvm_modules": {
+    "entry_symbol": "llvm_run_bitcode_module",
+    "loopback_bridge": "http://127.0.0.1:8090",
+    "telemetry_stream": "http://127.0.0.1:8090/telemetry",
+    "modules": [
+      {
+        "name": "llama_cpp_ext",
+        "init_symbol": "PyInit__llama",
+        "thread_isolated": true
+      }
+    ]
+  }
+}

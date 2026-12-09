@@ -1,0 +1,38 @@
+name: Defense Baseline CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Set up Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Build native modules and attest SBOM
+        run: |
+          clang++ -O3 -shared -fPIC -o libguardian.so vault_guardian.cpp
+          cargo build --release
+          cp target/release/libvalidator.so ./libvalidator.so
+          python3 build_and_attest.py --root .
+
+      - name: Verify syntax, JSON, and release manifest
+        run: |
+          python3 -m py_compile vault_gatekeeper.py tandem_orchestrator.py build_and_attest.py
+          python3 -m json.tool tandem_config.json > /dev/null
+          python3 build_and_attest.py --root . --verify
